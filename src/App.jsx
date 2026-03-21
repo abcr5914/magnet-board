@@ -19,6 +19,7 @@ import {
 
 // ── Simple A–Z (reflows naturally, no rigid rows) ────────────
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const NUMBERS = "0123456789".split("");
 
 // ── Vibrant, child-friendly magnet colours ───────────────────
 const PALETTE = [
@@ -27,7 +28,7 @@ const PALETTE = [
   "#4F46E5", "#9333EA", "#E11D48",
 ];
 
-const colorOf = (ch) => PALETTE[(ch.charCodeAt(0) - 65) % PALETTE.length];
+const colorOf = (ch) => PALETTE[ch.charCodeAt(0) % PALETTE.length];
 
 // ── Helpers ──────────────────────────────────────────────────
 
@@ -134,6 +135,7 @@ export default function App() {
   const [tiles, setTiles] = useState([]);
   const [active, setActive] = useState(null);
   const [activeId, setActiveId] = useState(null);
+  const [showNumbers, setShowNumbers] = useState(false);
 
   const boardEl = useRef(null);
   const nextUid = useRef(1);
@@ -306,7 +308,7 @@ export default function App() {
               marginBottom: "clamp(4px, 1vmin, 12px)",
             }}
           >
-            Letter Tray
+            {showNumbers ? "Number Tray" : "Letter Tray"}
           </p>
 
           {/* ── The magic: flex-wrap makes letters reflow to fit ── */}
@@ -317,9 +319,31 @@ export default function App() {
               maxWidth: "100%",
             }}
           >
-            {LETTERS.map((ch) => (
+            {(showNumbers ? NUMBERS : LETTERS).map((ch) => (
               <Key key={ch} letter={ch} />
             ))}
+            
+            <button
+              onClick={() => setShowNumbers(!showNumbers)}
+              className="flex items-center justify-center select-none active:scale-95"
+              style={{
+                width: "clamp(56px, 9vmin, 95px)",
+                height: "clamp(56px, 9vmin, 95px)",
+                fontSize: "clamp(18px, 3vmin, 30px)",
+                borderRadius: "clamp(10px, 2vmin, 16px)",
+                fontFamily: "'Fredoka', sans-serif",
+                fontWeight: 600,
+                color: "#fff",
+                background: "#64748b",
+                textShadow: "0 2px 3px rgba(0,0,0,.18)",
+                boxShadow: "0 4px 10px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.12), inset 0 2px 0 rgba(255,255,255,.28)",
+                transition: "transform .1s ease",
+                cursor: "pointer",
+              }}
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              {showNumbers ? 'ABC' : '123'}
+            </button>
           </div>
         </section>
       </div>
